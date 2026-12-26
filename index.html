@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e2d2">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>ENGLIN</title>
+<style>
+:root{--bg:#eee9df;--paper:#fbf8f0;--ink:#25271f;--muted:#858477;--olive:#535943;--gold:#d8b45d;--line:rgba(65,65,49,.12);--shadow:0 16px 38px rgba(62,55,38,.13)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
+.app{max-width:480px;margin:auto;padding:18px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 24px}.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:2px}.brand span{color:#a98a43}.date{font-size:11px;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:400;font-size:35px;line-height:1.08;margin:0 0 8px}h2{font-family:Georgia,serif;font-size:25px;font-weight:400;margin:0 0 16px}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.hero{background:linear-gradient(145deg,#686b52,#373d30 68%,#252b23);color:#fff9e9;border-radius:28px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px;min-height:180px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(238,218,162,.24);border-radius:50%;width:260px;height:110px;transform:rotate(-25deg);right:-70px;top:-35px}.hero:after{width:220px;height:90px;right:-30px;top:15px}
+.hero small{letter-spacing:1.8px;color:#e3d4a9;font-size:10px;text-transform:uppercase}.hero .big{font-family:Georgia,serif;font-size:42px;margin:18px 0 5px}.hero p{margin:0;color:#e2dfd2;font-size:13px}.orb{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}.stat{background:var(--paper);border:1px solid #fff;border-radius:18px;padding:15px 12px;box-shadow:0 7px 20px rgba(62,55,38,.06)}.stat b{display:block;font:27px Georgia,serif}.stat span{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{margin:0}.link{border:0;background:none;color:#8b713d;font-size:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.action{border:0;text-align:left;border-radius:22px;padding:18px;min-height:120px;background:linear-gradient(145deg,#fffdf7,#e9e1d1);box-shadow:var(--shadow);color:var(--ink)}.action.dark{background:linear-gradient(145deg,#77795f,#444a39);color:white}.action .icon{font-size:24px;margin-bottom:12px}.action b{display:block;font:20px Georgia,serif;margin-bottom:5px}.action span{font-size:12px;opacity:.72}
+.panel{background:var(--paper);border:1px solid #fff;border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(62,55,38,.06);margin-bottom:14px}
+input{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf8;font-size:15px;color:var(--ink);outline:none;margin:5px 0 10px}label{font-size:11px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+button.primary{width:100%;border:0;border-radius:15px;padding:15px;background:var(--olive);color:white;font-size:14px;font-weight:600;margin-top:8px}button.secondary{border:1px solid var(--line);background:#fffdf8;border-radius:14px;padding:12px 16px;color:var(--ink)}
+.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.folder{border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:14px;text-align:left;color:var(--ink)}.folder.active{background:#535943;color:#fff;border-color:#535943}.folder b{display:block;font:17px Georgia,serif;margin-bottom:4px}.folder small{font-size:11px;opacity:.7}.wordrow{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.wordrow:last-child{border:0}.wordrow b{font:18px Georgia,serif}.wordrow small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:10px;color:#76643d;background:#eee3c7;border-radius:20px;padding:6px 9px;height:max-content}
+.flash{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 0%,#fff9e9,#e7deca);border-radius:28px;padding:25px;box-shadow:var(--shadow);margin:18px 0}.flash .word{font:36px Georgia,serif;margin:20px 0 8px}.flash .translation{font-size:19px;color:var(--olive);margin:10px}.flash small{color:var(--muted);letter-spacing:1px}
+.option{display:block;width:100%;min-height:54px;padding:15px;border:1px solid rgba(65,65,49,.18);border-radius:15px;background:#fffdf8;color:#25271f;text-align:left;margin:8px 0;font-size:16px;line-height:1.35;-webkit-appearance:none;appearance:none}.option:active{background:#e8dfca}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(248,245,237,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:auto}.nav button{border:0;background:none;color:#888575;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}.nav button strong{font-size:20px;font-weight:400}.nav button.active{color:var(--olive)}
+.page{display:none}.page.active{display:block}.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:14px}.progress{height:7px;background:#e4dfd3;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#9e956b,#d5b45e);width:0}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#303629;color:white;padding:11px 16px;border-radius:20px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">ENG<span>LIN</span></div><div class="date" id="today"></div></header>
+
+<section class="page active" id="home">
+  <h1>Small steps.<br>Strong vocabulary.</h1><p class="sub">Твой личный английский — слово за словом.</p>
+  <div class="hero"><small>YOUR DAILY JOURNEY</small><div class="big" id="heroCount">0 words</div><p>Каждое новое слово приближает к свободному английскому.</p><div class="orb"></div></div>
+  <div class="stats"><div class="stat"><b id="totalStat">0</b><span>ВСЕГО СЛОВ</span></div><div class="stat"><b id="knownStat">0</b><span>ЗАПОМНЕНО</span></div><div class="stat"><b id="streakStat">0</b><span>ДНЕЙ ПОДРЯД</span></div></div>
+  <div class="section-head"><h2>Let's practice</h2></div>
+  <div class="actions"><button class="action" onclick="startFlash()"><div class="icon">✧</div><b>Карточки</b><span>Вспоминай перевод</span></button><button class="action dark" onclick="startQuiz()"><div class="icon">✦</div><b>Квиз</b><span>Проверь себя</span></button></div>
+  <div class="section-head"><h2>Твой словарь</h2><button class="link" onclick="showPage('vocab')">Все слова →</button></div>
+  <div class="panel" id="recentWords"><div class="empty">Добавь первое слово в свой словарь.</div></div>
+</section>
+
+<section class="page" id="vocab">
+  <h1>My vocabulary</h1><p class="sub">Собирай собственную коллекцию слов.</p>
+  <div class="panel"><label>English word</label><input id="newWord" placeholder="например, remarkable"><label>Перевод</label><input id="newMeaning" placeholder="например, замечательный"><label>Категория / папка</label><select id="newCategory" style="width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf8;font-size:15px;color:var(--ink);margin:5px 0 10px"><option>Бизнес</option><option>Наука</option><option>Школа</option><option>Работа</option><option>Путешествия</option><option>Технологии</option><option>Медицина</option><option>Искусство</option><option>Общество</option><option>Повседневная жизнь</option><option>Природа</option><option>Еда</option><option>Спорт</option><option>Фразовые глаголы</option><option>Идиомы</option><option selected>Другое</option></select><label>Пример (необязательно)</label><input id="newExample" placeholder="It was a remarkable day."><button class="primary" onclick="addWord()">＋ Добавить слово</button></div>
+  <div class="section-head"><h2>Все слова</h2><span class="date" id="vocabCount">0 WORDS</span></div>
+  <div id="folderList" class="folder-grid"></div><div class="panel" id="wordList"><div class="empty">Пока здесь пусто.</div></div>
+</section>
+
+<section class="page" id="practice">
+  <h1>Practice</h1><p class="sub">Выбери способ тренировки.</p>
+  <div class="actions"><button class="action" onclick="startFlash()"><div class="icon">▱</div><b>Карточки</b><span>English → русский</span></button><button class="action dark" onclick="startQuiz()"><div class="icon">✧</div><b>Квиз</b><span>Выбери перевод</span></button><button class="action dark" onclick="startReverse()"><div class="icon">⇄</div><b>Обратный перевод</b><span>Русский → English</span></button><button class="action" onclick="showDifficult()"><div class="icon">◇</div><b>Сложные слова</b><span>То, что стоит повторить</span></button></div>
+  <div id="practiceArea" style="margin-top:18px"></div>
+</section>
+
+<section class="page" id="stats">
+  <h1>Your progress</h1><p class="sub">Маленькие шаги складываются в результат.</p>
+  <div class="panel"><div class="date">VOCABULARY COLLECTION</div><div style="font:42px Georgia,serif;margin:10px 0" id="progressTotal">0</div><div class="progress"><i id="progressBar"></i></div><small style="color:var(--muted)" id="progressText">Добавь слова, чтобы увидеть прогресс.</small></div>
+  <div class="stats"><div class="stat"><b id="statsKnown">0</b><span>ЗАПОМНЕНО</span></div><div class="stat"><b id="statsHard">0</b><span>СЛОЖНЫЕ</span></div><div class="stat"><b id="statsSessions">0</b><span>ОТВЕТОВ</span></div></div>
+  <div class="panel"><h2>Резервная копия</h2><p class="sub">Сохрани словарь в файл или восстанови его позже.</p><button class="secondary" onclick="exportData()">Экспорт словаря</button> <button class="secondary" onclick="document.getElementById('importFile').click()">Импорт</button><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div>
+</section>
+</div>
+<nav class="nav"><button class="active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>Главная</button><button data-page="vocab" onclick="showPage('vocab')"><strong>＋</strong>Словарь</button><button data-page="practice" onclick="showPage('practice')"><strong>✧</strong>Практика</button><button data-page="stats" onclick="showPage('stats')"><strong>◷</strong>Прогресс</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='englin_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"words":[],"answers":0,"sessions":0,"streak":0,"lastDay":""}');
+data.words.forEach(w=>{if(!w.category)w.category='Другое'});
+let selectedCategory='Все',queue=[],idx=0,mode='flash',revealed=false,quizScore=0;
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openDictionary(word){
+  const text=String(word||'').trim();
+  if(!text)return;
+  const slug=text.toLowerCase().replace(/\s+/g,'-');
+  const url='https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(slug);
+  window.open(url,'_blank','noopener,noreferrer');
+}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1900)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+function addWord(){let w=document.getElementById('newWord').value.trim(),m=document.getElementById('newMeaning').value.trim(),ex=document.getElementById('newExample').value.trim(),cat=document.getElementById('newCategory').value;if(!w||!m){toast('Заполни слово и перевод');return}if(data.words.some(x=>x.word.toLowerCase()===w.toLowerCase())){toast('Это слово уже есть');return}data.words.unshift({id:Date.now(),word:w,meaning:m,example:ex,category:cat,known:0,wrong:0,added:new Date().toISOString()});['newWord','newMeaning','newExample'].forEach(id=>document.getElementById(id).value='');save();toast('Слово добавлено')}
+function removeWord(id){if(confirm('Удалить это слово?')){data.words=data.words.filter(x=>x.id!==id);save()}}
+function markKnown(id,yes){let w=data.words.find(x=>x.id===id);if(!w)return;if(yes)w.known++;else w.wrong++;data.answers++;data.sessions++;save()}
+function render(){let n=data.words.length,k=data.words.filter(w=>w.known>=2&&w.known>w.wrong).length,h=data.words.filter(w=>w.wrong>w.known||w.wrong>=2).length;document.getElementById('totalStat').textContent=n;document.getElementById('knownStat').textContent=k;document.getElementById('streakStat').textContent=data.streak||0;document.getElementById('heroCount').textContent=n+' words';document.getElementById('vocabCount').textContent=n+' WORDS';document.getElementById('statsKnown').textContent=k;document.getElementById('statsHard').textContent=h;document.getElementById('statsSessions').textContent=data.answers;document.getElementById('progressTotal').textContent=n;document.getElementById('progressBar').style.width=(n?Math.round(k/n*100):0)+'%';document.getElementById('progressText').textContent=n?`${k} из ${n} слов уже хорошо знакомы`:'Добавь слова, чтобы увидеть прогресс.';let list=data.words.slice(0,4);document.getElementById('recentWords').innerHTML=list.length?list.map(w=>`<div class="wordrow"><div><b>${esc(w.word)}</b><small>${esc(w.meaning)}</small></div><button class="link" onclick='openDictionary(${JSON.stringify(w.word)})' aria-label="Открыть произношение ${esc(w.word)} в Cambridge Dictionary" title="Cambridge Dictionary">▶</button><span class="pill">${w.known>=2?'Знакомо':'В процессе'}</span></div>`).join(''):'<div class="empty">Добавь первое слово в свой словарь.<br><button class="primary" style="max-width:220px" onclick="showPage(\'vocab\')">＋ Добавить слово</button></div>';const categories=['Все',...new Set(data.words.map(w=>w.category||'Другое'))];if(!categories.includes(selectedCategory))selectedCategory='Все';document.getElementById('folderList').innerHTML=categories.map(c=>{const count=c==='Все'?n:data.words.filter(w=>(w.category||'Другое')===c).length;return `<button class="folder ${selectedCategory===c?'active':''}" onclick="selectCategory(${JSON.stringify(c).replace(/</g,'\\u003c')})"><b>${esc(c==='Все'?'Все слова':c)}</b><small>${count} ${count===1?'слово':'слов'}</small></button>`}).join('');const shown=selectedCategory==='Все'?data.words:data.words.filter(w=>(w.category||'Другое')===selectedCategory);document.getElementById('wordList').innerHTML=shown.length?shown.map(w=>`<div class="wordrow"><div><b>${esc(w.word)}</b><small>${esc(w.meaning)}${w.example?'<br><i>'+esc(w.example)+'</i>':''}<br><span class="pill">${esc(w.category||'Другое')}</span></small></div><div style="display:flex;gap:10px;align-items:center"><button class="link" onclick='openDictionary(${JSON.stringify(w.word)})' aria-label="Открыть произношение ${esc(w.word)} в Cambridge Dictionary" title="Cambridge Dictionary">▶</button><button class="link" onclick="removeWord(${w.id})">Удалить</button></div></div>`).join(''):'<div class="empty">В этой папке пока нет слов.</div>'} 
+function selectCategory(c){selectedCategory=c;render()}
+function startFlash(){if(!data.words.length){toast('Сначала добавь слова');showPage('vocab');return}mode='flash';queue=[...data.words].sort(()=>Math.random()-.5);idx=0;revealed=false;showPage('practice');drawFlash()}
+function startReverse(){if(!data.words.length){toast('Сначала добавь слова');showPage('vocab');return}mode='reverse';queue=[...data.words].sort(()=>Math.random()-.5);idx=0;revealed=false;showPage('practice');drawFlash()}
+function drawFlash(){
+  const w=queue[idx];
+  const prompt=mode==='flash'?w.word:w.meaning;
+  const expected=mode==='flash'?w.meaning:w.word;
+  document.getElementById('practiceArea').innerHTML=
+    `<div class="date">CARD ${idx+1} OF ${queue.length}</div>
+     <div class="flash">
+       <small>${mode==='flash'?'ENGLISH WORD':'РУССКИЙ ПЕРЕВОД'}</small>
+       <div class="word">${esc(prompt)}</div>
+       ${mode==='flash'?`<button class="link" onclick='openDictionary(${JSON.stringify(w.word)})'>Cambridge Dictionary ↗</button>`:''}
+       <p style="color:#858477;font-size:14px">Введи ${mode==='flash'?'перевод':'английское слово'} самостоятельно</p>
+     </div>
+     <label for="flashAnswerInput">${mode==='flash'?'Твой перевод':'Твой ответ'}</label>
+     <input id="flashAnswerInput" type="text" autocomplete="off" autocapitalize="off"
+       placeholder="${mode==='flash'?'Напиши перевод…':'Write the English word…'}"
+       onkeydown="if(event.key==='Enter')checkFlashAnswer()">
+     <div id="flashFeedback"></div>
+     <button class="primary" id="checkFlashButton" onclick="checkFlashAnswer()">Проверить</button>`;
+  setTimeout(()=>document.getElementById('flashAnswerInput')?.focus(),100);
+}
+function normalizeAnswer(value){
+  return String(value||'').toLocaleLowerCase().trim()
+    .replace(/[.,!?;:()[\]{}"'`]/g,'')
+    .replace(/\s+/g,' ');
+}
+function checkFlashAnswer(){
+  const w=queue[idx];
+  const expected=mode==='flash'?w.meaning:w.word;
+  const input=document.getElementById('flashAnswerInput');
+  const answer=input.value.trim();
+  if(!answer){toast('Сначала введи ответ');return}
+  const correct=normalizeAnswer(answer)===normalizeAnswer(expected);
+  input.disabled=true;
+  document.getElementById('checkFlashButton').disabled=true;
+  const feedback=document.getElementById('flashFeedback');
+  feedback.innerHTML=correct
+    ? '<p style="color:#536044;font-weight:600">Верно! Отличная работа.</p>'
+    : `<p style="color:#9a5144;font-weight:600">Не совсем. Правильный ответ: ${esc(expected)}</p>`;
+  markKnown(w.id,correct);
+  const btn=document.createElement('button');
+  btn.className='primary';
+  btn.textContent=idx+1>=queue.length?'Завершить':'Следующее слово';
+  btn.onclick=nextFlashCard;
+  feedback.appendChild(btn);
+}
+function nextFlashCard(){
+  idx++;
+  if(idx>=queue.length){
+    document.getElementById('practiceArea').innerHTML=
+      `<div class="panel" style="text-align:center"><h2>Отличная работа!</h2><p class="sub">Ты проверила ${queue.length} слов.</p><button class="primary" onclick="startFlash()">Повторить ещё</button></div>`;
+  }else drawFlash();
+}
+function startQuiz(){if(data.words.filter(w=>meaningOf(w)).length<2){toast('Добавь минимум 2 слова с переводом');showPage('vocab');return}mode='quiz';queue=[...data.words].sort(()=>Math.random()-.5);idx=0;quizScore=0;showPage('practice');drawQuiz()}
+function meaningOf(w){
+  const value = w.meaning ?? w.translation ?? w.translate ?? w.ru ?? w.russian ?? w.definition ?? '';
+  return String(value).trim();
+}
+function drawQuiz(){
+  const w=queue[idx];
+  const others=data.words.filter(x=>x.id!==w.id && meaningOf(x));
+  const options=[w,...others.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  const missing=options.some(o=>!meaningOf(o));
+  document.getElementById('practiceArea').innerHTML=
+    `<div class="date">QUESTION ${idx+1} OF ${queue.length}</div>
+     <div class="flash" style="min-height:190px">
+       <small>CHOOSE THE MEANING</small>
+       <div class="word">${esc(w.word || '—')}</div>
+     </div>
+     ${options.map(o=>{
+       const label=meaningOf(o) || 'Перевод не добавлен';
+       return `<button class="option" onclick="answerQuiz(${Number(w.id)},${Number(o.id)},this)">${esc(label)}</button>`;
+     }).join('')}
+     ${missing?'<p class="sub">У некоторых слов нет перевода. Добавь его в разделе «Словарь».</p>':''}
+     ${options.length<2?'<p class="sub">Для квиза добавь ещё хотя бы одно слово с переводом.</p>':''}
+     <p class="sub" id="quizFeedback"></p>`;
+}
+function answerQuiz(correct,chosen,el){if(document.querySelector('#practiceArea .option[disabled]'))return;document.querySelectorAll('#practiceArea .option').forEach(b=>b.disabled=true);let ok=correct===chosen;if(ok)quizScore++;markKnown(correct,ok);document.getElementById('quizFeedback').textContent=ok?'Верно! Отличная работа.':'Не совсем. Повтори это слово ещё раз.';setTimeout(()=>{idx++;if(idx>=queue.length){document.getElementById('practiceArea').innerHTML=`<div class="panel" style="text-align:center"><h2>Квиз завершён</h2><div style="font:42px Georgia,serif">${quizScore}/${queue.length}</div><p class="sub">Правильных ответов</p><button class="primary" onclick="startQuiz()">Пройти ещё раз</button></div>`}else drawQuiz()},850)}
+function showDifficult(){let a=data.words.filter(w=>w.wrong>w.known||w.wrong>=2);document.getElementById('practiceArea').innerHTML=a.length?'<div class="panel">'+a.map(w=>`<div class="wordrow"><div><b>${esc(w.word)}</b><small>${esc(w.meaning)}</small></div><span class="pill">${w.wrong} ошибок</span></div>`).join('')+'</div>':'<div class="panel empty">Пока нет сложных слов. Ошибки в тренировках появятся здесь.</div>'}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='englin-vocabulary.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.words))throw 0;data=d;save();toast('Словарь восстановлен')}catch{toast('Не удалось прочитать файл')}};r.readAsText(f)}
+document.getElementById('today').textContent=new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric'}).format(new Date()).toUpperCase();
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('ENGLIN offline shell:',err)));}
+</script>
+</body></html>
