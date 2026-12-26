@@ -20,12 +20,62 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:35px;line-height:1.08;mar
 .panel{background:var(--paper);border:1px solid #fff;border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(62,55,38,.06);margin-bottom:14px}
 input{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf8;font-size:15px;color:var(--ink);outline:none;margin:5px 0 10px}label{font-size:11px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
 button.primary{width:100%;border:0;border-radius:15px;padding:15px;background:var(--olive);color:white;font-size:14px;font-weight:600;margin-top:8px}button.secondary{border:1px solid var(--line);background:#fffdf8;border-radius:14px;padding:12px 16px;color:var(--ink)}
-.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.folder{border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:14px;text-align:left;color:var(--ink)}.folder.active{background:#535943;color:#fff;border-color:#535943}.folder b{display:block;font:17px Georgia,serif;margin-bottom:4px}.folder small{font-size:11px;opacity:.7}.wordrow{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.wordrow:last-child{border:0}.wordrow b{font:18px Georgia,serif}.wordrow small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:10px;color:#76643d;background:#eee3c7;border-radius:20px;padding:6px 9px;height:max-content}
+.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.folder{border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:14px;text-align:left;color:var(--ink)}.folder.active{background:#535943;color:#fff;border-color:#535943}.folder b{display:block;font:17px Georgia,serif;margin-bottom:4px}.folder small{font-size:11px;opacity:.7}#wordList.category-results-open{outline:1px solid rgba(83,89,67,.12)}.wordrow{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.wordrow:last-child{border:0}.wordrow b{font:18px Georgia,serif}.wordrow small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:10px;color:#76643d;background:#eee3c7;border-radius:20px;padding:6px 9px;height:max-content}
 .flash{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 0%,#fff9e9,#e7deca);border-radius:28px;padding:25px;box-shadow:var(--shadow);margin:18px 0}.flash .word{font:36px Georgia,serif;margin:20px 0 8px}.flash .translation{font-size:19px;color:var(--olive);margin:10px}.flash small{color:var(--muted);letter-spacing:1px}
 .option{display:block;width:100%;min-height:54px;padding:15px;border:1px solid rgba(65,65,49,.18);border-radius:15px;background:#fffdf8;color:#25271f;text-align:left;margin:8px 0;font-size:16px;line-height:1.35;-webkit-appearance:none;appearance:none}.option:active{background:#e8dfca}
 .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(248,245,237,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:auto}.nav button{border:0;background:none;color:#888575;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}.nav button strong{font-size:20px;font-weight:400}.nav button.active{color:var(--olive)}
 .page{display:none}.page.active{display:block}.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:14px}.progress{height:7px;background:#e4dfd3;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#9e956b,#d5b45e);width:0}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#303629;color:white;padding:11px 16px;border-radius:20px;font-size:13px;display:none}
+
+/* Desktop and tablet layout: preserve the original ENGLIN visual style. */
+@media (min-width: 700px){
+  body{padding-left:24px;padding-right:24px}
+  .app{max-width:1180px;padding:30px 34px 120px}
+  .top{margin:8px 2px 32px}
+  .brand{font-size:31px}
+  .date{font-size:12px}
+  h1{font-size:43px} h2{font-size:29px}
+  .hero{padding:30px 34px;min-height:210px;border-radius:30px;margin-bottom:22px}
+  .hero .big{font-size:50px}
+  .hero p{font-size:14px}
+  .stats{gap:16px;margin-bottom:30px}
+  .stat{padding:20px 22px;border-radius:20px}
+  .stat b{font-size:32px}
+  .stat span{font-size:12px}
+  .actions{gap:16px}
+  .action{padding:22px;min-height:145px;border-radius:24px}
+  .action b{font-size:23px}
+  .action span{font-size:13px}
+  .section-head{margin:30px 2px 16px}
+  .panel{padding:24px;border-radius:26px;margin-bottom:18px}
+  .folder-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .folder{padding:18px}
+  .wordrow{padding:17px 4px}
+  .wordrow b{font-size:20px}
+  .wordrow small{font-size:13px}
+  .flash{min-height:310px;padding:34px;margin:22px 0}
+  .flash .word{font-size:44px}
+  .option{max-width:760px;margin:10px auto;padding:17px 20px}
+  .nav{max-width:760px;bottom:18px;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px rgba(62,55,38,.14);padding:12px 18px;}
+  .nav button{font-size:11px;min-width:100px}
+  .nav button strong{font-size:22px}
+  .toast{bottom:105px}
+  #vocab .panel#wordList{padding:26px 30px}
+}
+@media (min-width: 1050px){
+  .app{padding-left:48px;padding-right:48px}
+  #home .hero{min-height:230px}
+  #home .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #home .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #vocab .folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #practice #practiceArea{max-width:900px;margin-left:auto;margin-right:auto}
+  #stats .panel{max-width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  button{transition:transform .16s ease,box-shadow .16s ease}
+  @media (hover:hover){button:hover{transform:translateY(-1px)}}
+}
+
 </style>
 </head>
 <body>
@@ -71,6 +121,7 @@ data.words.forEach(w=>{if(!w.category)w.category='Другое'});
 let selectedCategory='Все',queue=[],idx=0,mode='flash',revealed=false,quizScore=0;
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const categoryOf=w=>String(w?.category||'Другое').trim()||'Другое';
 function openDictionary(word){
   const text=String(word||'').trim();
   if(!text)return;
@@ -83,8 +134,26 @@ function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.r
 function addWord(){let w=document.getElementById('newWord').value.trim(),m=document.getElementById('newMeaning').value.trim(),ex=document.getElementById('newExample').value.trim(),cat=document.getElementById('newCategory').value;if(!w||!m){toast('Заполни слово и перевод');return}if(data.words.some(x=>x.word.toLowerCase()===w.toLowerCase())){toast('Это слово уже есть');return}data.words.unshift({id:Date.now(),word:w,meaning:m,example:ex,category:cat,known:0,wrong:0,added:new Date().toISOString()});['newWord','newMeaning','newExample'].forEach(id=>document.getElementById(id).value='');save();toast('Слово добавлено')}
 function removeWord(id){if(confirm('Удалить это слово?')){data.words=data.words.filter(x=>x.id!==id);save()}}
 function markKnown(id,yes){let w=data.words.find(x=>x.id===id);if(!w)return;if(yes)w.known++;else w.wrong++;data.answers++;data.sessions++;save()}
-function render(){let n=data.words.length,k=data.words.filter(w=>w.known>=2&&w.known>w.wrong).length,h=data.words.filter(w=>w.wrong>w.known||w.wrong>=2).length;document.getElementById('totalStat').textContent=n;document.getElementById('knownStat').textContent=k;document.getElementById('streakStat').textContent=data.streak||0;document.getElementById('heroCount').textContent=n+' words';document.getElementById('vocabCount').textContent=n+' WORDS';document.getElementById('statsKnown').textContent=k;document.getElementById('statsHard').textContent=h;document.getElementById('statsSessions').textContent=data.answers;document.getElementById('progressTotal').textContent=n;document.getElementById('progressBar').style.width=(n?Math.round(k/n*100):0)+'%';document.getElementById('progressText').textContent=n?`${k} из ${n} слов уже хорошо знакомы`:'Добавь слова, чтобы увидеть прогресс.';let list=data.words.slice(0,4);document.getElementById('recentWords').innerHTML=list.length?list.map(w=>`<div class="wordrow"><div><b>${esc(w.word)}</b><small>${esc(w.meaning)}</small></div><button class="link" onclick='openDictionary(${JSON.stringify(w.word)})' aria-label="Открыть произношение ${esc(w.word)} в Cambridge Dictionary" title="Cambridge Dictionary">▶</button><span class="pill">${w.known>=2?'Знакомо':'В процессе'}</span></div>`).join(''):'<div class="empty">Добавь первое слово в свой словарь.<br><button class="primary" style="max-width:220px" onclick="showPage(\'vocab\')">＋ Добавить слово</button></div>';const categories=['Все',...new Set(data.words.map(w=>w.category||'Другое'))];if(!categories.includes(selectedCategory))selectedCategory='Все';document.getElementById('folderList').innerHTML=categories.map(c=>{const count=c==='Все'?n:data.words.filter(w=>(w.category||'Другое')===c).length;return `<button class="folder ${selectedCategory===c?'active':''}" onclick="selectCategory(${JSON.stringify(c).replace(/</g,'\\u003c')})"><b>${esc(c==='Все'?'Все слова':c)}</b><small>${count} ${count===1?'слово':'слов'}</small></button>`}).join('');const shown=selectedCategory==='Все'?data.words:data.words.filter(w=>(w.category||'Другое')===selectedCategory);document.getElementById('wordList').innerHTML=shown.length?shown.map(w=>`<div class="wordrow"><div><b>${esc(w.word)}</b><small>${esc(w.meaning)}${w.example?'<br><i>'+esc(w.example)+'</i>':''}<br><span class="pill">${esc(w.category||'Другое')}</span></small></div><div style="display:flex;gap:10px;align-items:center"><button class="link" onclick='openDictionary(${JSON.stringify(w.word)})' aria-label="Открыть произношение ${esc(w.word)} в Cambridge Dictionary" title="Cambridge Dictionary">▶</button><button class="link" onclick="removeWord(${w.id})">Удалить</button></div></div>`).join(''):'<div class="empty">В этой папке пока нет слов.</div>'} 
-function selectCategory(c){selectedCategory=c;render()}
+function render(){let n=data.words.length,k=data.words.filter(w=>w.known>=2&&w.known>w.wrong).length,h=data.words.filter(w=>w.wrong>w.known||w.wrong>=2).length;document.getElementById('totalStat').textContent=n;document.getElementById('knownStat').textContent=k;document.getElementById('streakStat').textContent=data.streak||0;document.getElementById('heroCount').textContent=n+' words';document.getElementById('vocabCount').textContent=n+' WORDS';document.getElementById('statsKnown').textContent=k;document.getElementById('statsHard').textContent=h;document.getElementById('statsSessions').textContent=data.answers;document.getElementById('progressTotal').textContent=n;document.getElementById('progressBar').style.width=(n?Math.round(k/n*100):0)+'%';document.getElementById('progressText').textContent=n?`${k} из ${n} слов уже хорошо знакомы`:'Добавь слова, чтобы увидеть прогресс.';let list=data.words.slice(0,4);document.getElementById('recentWords').innerHTML=list.length?list.map(w=>`<div class="wordrow"><div><b>${esc(w.word)}</b><small>${esc(w.meaning)}</small></div><button class="link" onclick='openDictionary(${JSON.stringify(w.word)})' aria-label="Открыть произношение ${esc(w.word)} в Cambridge Dictionary" title="Cambridge Dictionary">▶</button><span class="pill">${w.known>=2?'Знакомо':'В процессе'}</span></div>`).join(''):'<div class="empty">Добавь первое слово в свой словарь.<br><button class="primary" style="max-width:220px" onclick="showPage(\'vocab\')">＋ Добавить слово</button></div>';const categories=[...new Set(data.words.map(categoryOf))];
+if(selectedCategory!=='Все'&&!categories.includes(selectedCategory))selectedCategory='Все';
+const folderList=document.getElementById('folderList');
+folderList.innerHTML=categories.length?`<button type="button" class="folder ${selectedCategory==='Все'?'active':''}" data-category="Все"><b>Все слова</b><small>${n} ${n===1?'слово':'слов'}</small></button>`+categories.map(c=>{const count=data.words.filter(w=>categoryOf(w)===c).length;return `<button type="button" class="folder ${selectedCategory===c?'active':''}" data-category="${esc(c)}"><b>${esc(c)}</b><small>${count} ${count===1?'слово':'слов'}</small></button>`}).join(''):'<div class="empty">Папки появятся здесь, когда ты добавишь слова и выберешь для них категории.</div>';
+const shown=selectedCategory==='Все'?data.words:data.words.filter(w=>categoryOf(w)===selectedCategory);
+const heading=selectedCategory==='Все'?'Все слова':selectedCategory;
+document.getElementById('wordList').innerHTML='<div class="section-head" style="margin-top:0"><h2>'+esc(heading)+'</h2><span class="date">'+shown.length+' '+(shown.length===1?'WORD':'WORDS')+'</span></div>'+(shown.length?shown.map(w=>`<div class="wordrow"><div><b>${esc(w.word)}</b><small>${esc(w.meaning)}${w.example?'<br><i>'+esc(w.example)+'</i>':''}<br><span class="pill">${esc(categoryOf(w))}</span></small></div><div style="display:flex;gap:10px;align-items:center"><button class="link" onclick='openDictionary(${JSON.stringify(w.word)})' aria-label="Открыть произношение ${esc(w.word)} в Cambridge Dictionary" title="Cambridge Dictionary">▶</button><button class="link" onclick="removeWord(${Number(w.id)})">Удалить</button></div></div>`).join(''):'<div class="empty">В этой папке пока нет слов. Добавь слово и выбери категорию «'+esc(heading)+'».</div>');}
+
+function selectCategory(c){
+  selectedCategory=String(c||'Все').trim()||'Все';
+  render();
+  const list=document.getElementById('wordList');
+  if(list){list.classList.add('category-results-open');list.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+document.getElementById('folderList').addEventListener('click',function(event){
+  const folder=event.target.closest('button.folder[data-category]');
+  if(!folder)return;
+  event.preventDefault();
+  selectCategory(folder.getAttribute('data-category'));
+});
 function startFlash(){if(!data.words.length){toast('Сначала добавь слова');showPage('vocab');return}mode='flash';queue=[...data.words].sort(()=>Math.random()-.5);idx=0;revealed=false;showPage('practice');drawFlash()}
 function startReverse(){if(!data.words.length){toast('Сначала добавь слова');showPage('vocab');return}mode='reverse';queue=[...data.words].sort(()=>Math.random()-.5);idx=0;revealed=false;showPage('practice');drawFlash()}
 function drawFlash(){
